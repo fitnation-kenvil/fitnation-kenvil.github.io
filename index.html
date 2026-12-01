@@ -216,19 +216,15 @@ input[type="password"] { width: 100%; font: inherit; font-size: 17px; padding: 1
     { id: "emily-mon-0600",     cls: "Hybrid Strength",     coach: "Emily",     type: "sc",      day: 1, h: 6,  m: 0 },
     { id: "ashley-mon-0900",    cls: "Pilates Sculpt",      coach: "Ashley",    type: "pilates", day: 1, h: 9,  m: 0 },
     { id: "emily-mon-1800",     cls: "Hybrid Strength",     coach: "Emily",     type: "sc",      day: 1, h: 18, m: 0 },
-    { id: "val-tue-0600",       cls: "Yoga",                coach: "Valentina", type: "yoga",    day: 2, h: 6,  m: 0 },
-    { id: "fabio-tue-1800",     cls: "Hybrid Conditioning", coach: "Fabio",     type: "sc",      day: 2, h: 18, m: 0 },
-    { id: "christine-wed-0530", cls: "Studio Fitness",      coach: "Christine", type: "sc",      day: 3, h: 5,  m: 30 },
-    { id: "hailey-wed-0900",    cls: "Pilates Sculpt",      coach: "Hailee",    type: "pilates", day: 3, h: 9,  m: 0 },
+    { id: "val-tue-0900",       cls: "Yoga",                coach: "Valentina", type: "yoga",    day: 2, h: 9,  m: 0 },
+    { id: "hailey-wed-0900",    cls: "Pilates Sculpt",      coach: "Hailey",    type: "pilates", day: 3, h: 9,  m: 0 },
     { id: "emily-wed-1800",     cls: "Hybrid Strength",     coach: "Emily",     type: "sc",      day: 3, h: 18, m: 0 },
     { id: "ashley-thu-1800",    cls: "Pilates Sculpt",      coach: "Ashley",    type: "pilates", day: 4, h: 18, m: 0 },
+    { id: "avery-fri-0900",     cls: "Hybrid Conditioning", coach: "Avery",     type: "sc",      day: 5, h: 9,  m: 0 },
     { id: "val-fri-1000",       cls: "Yoga",                coach: "Valentina", type: "yoga",    day: 5, h: 10, m: 0 },
     { id: "emily-sat-0900",     cls: "Hybrid Conditioning", coach: "Emily",     type: "sc",      day: 6, h: 9,  m: 0 },
-    { id: "bridget-sat-1000",   cls: "Pilates Sculpt",      coach: "Bridget",   type: "pilates", day: 6, h: 10, m: 0 },
-    { id: "martha-sun-1000",    cls: "Hybrid Conditioning", coach: "Martha",    type: "sc",      day: 0, h: 10, m: 0 },
-    // One-time classes: "only" = the single date it runs.
-    { id: "avery-fri-0900",     cls: "Hybrid Conditioning", coach: "Avery",     type: "sc",      day: 5, h: 9,  m: 0, only: "2026-11-27" },
-    { id: "feast-thu-1100",     cls: "Feast Mode Master Class", coach: "All coaches", team: true, type: "special", day: 4, h: 11, m: 0, only: "2026-11-26" }
+    { id: "martha-sun-1000",    cls: "Hybrid Conditioning", coach: "Martha",    type: "sc",      day: 0, h: 10, m: 0 }
+    // One-time classes: add { ..., only: "YYYY-MM-DD" } here.
   ];
 
   var db = null;
@@ -244,7 +240,7 @@ input[type="password"] { width: 100%; font: inherit; font-size: 17px; padding: 1
   function firstName(n) { return String(n).trim().split(/\s+/)[0]; }
 
   // One-off changes for a single date: "sessionId|YYYY-MM-DD".
-  var SKIP = { "christine-wed-0530|2026-11-25": true };
+  var SKIP = {};
 
   // The days starting today (14 = this week + next), each with its sessions and real start times.
   function days(now, count) {
